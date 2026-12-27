@@ -52,6 +52,11 @@ def cost : Policy → (Nat → Nat) → Nat
   | .stop, _ => 0
   | .ask p k, z => 1 + cost (k (z p)) z
 
+/-- The full public query transcript. -/
+def transcript : Policy → (Nat → Nat) → List (Nat × Nat)
+  | .stop, _ => []
+  | .ask p k, f => (p, f p) :: transcript (k (f p)) f
+
 def Same : Policy → (Nat → Nat) → (Nat → Nat) → Prop
   | .stop, _, _ => True
   | .ask p k, z, w => z p = w p ∧ Same (k (z p)) z w

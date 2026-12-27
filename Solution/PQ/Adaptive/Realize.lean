@@ -107,11 +107,6 @@ theorem Win.trimmed (h : Win n m F L A ps) :
   · intro f hf
     exact Nat.le_trans (Nat.add_le_add_right (trim_total _ _ hf) _) (h.save f hf)
 
-/-- The full public query transcript. -/
-def transcript : Policy → (Nat → Nat) → List (Nat × Nat)
-  | .stop, _ => []
-  | .ask p k, f => (p, f p) :: transcript (k (f p)) f
-
 theorem transcript_length (P : Policy) (f : Nat → Nat) :
     (transcript P f).length = cost P f := by
   induction P with
