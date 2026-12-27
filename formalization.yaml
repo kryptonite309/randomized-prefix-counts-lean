@@ -1,0 +1,66 @@
+version: v0.4
+project:
+  name: A finite separation for randomized prefix counts
+  description: For integers $a,m\ge 2$ and $n=2m\cdot 2^a-1$ sites, the deterministic minimax depth is $F=(a+2)m-1$. The optimal worst-input mean of a mixture of ordered splitting trees is $F$ with a per-tree cap of $F$ and $F-(m-1)/(m\cdot 2^a-1)$ without it. A uniform law on at most six adaptive policies respects the cap and improves on the uncapped fixed-tree optimum by at least $4m/55$ queries in worst-input expectation.
+  authors:
+  - Jiarui Xu
+  responsible_maintainers:
+  - Jiarui Xu
+  license: MIT
+classification:
+  arxiv:
+  - cs.DS
+  - cs.CC
+  msc2020:
+  - 68W20
+  - 68P10
+sources:
+- title: A finite separation for randomized prefix counts
+  id: https://github.com/kryptonite309/randomized-prefix-counts/blob/e3e161f08d0d722d22a9221350bad0d6f8e4296a/prefix.pdf
+  type: paper
+  authors:
+  - Jiarui Xu
+  relationship: formalizes
+  location: Theorem 1, equations (1) and (2) and the uniform adaptive construction
+  note: Working paper, v1.1.
+related_formalizations:
+- id: https://github.com/kryptonite309/randomized-prefix-counts/blob/e3e161f08d0d722d22a9221350bad0d6f8e4296a/lean-supplement.zip
+  relationship: adapts
+  note: The original Lean archive is nested in lean-supplement.zip. This project separates the statement and proof modules for Comparator.
+review:
+  status: self-assessed
+  notes: 'The author directed the project and reviewed the initial comparison package. Automated checks of this adaptation cover local compilation with Lean 4.36.0, printed target types and axiom dependencies. No third-party replication is claimed.'
+automation:
+  methods:
+  - method: other
+    framework: ChatGPT
+  - method: agent
+    framework: OpenAI Codex
+  notes: 'The author used ChatGPT and OpenAI Codex for proof exploration and development, Lean 4 formalization, computational verification, literature review, and manuscript preparation.'
+status:
+  scope: Finite real-weighted laws are used for the value comparison. The constructive comparison uses a single adaptive law chosen before the competing law, with both means evaluated on the same input. The exact fifteen-site game and subsequent extensions are outside this comparison.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Quot.sound
+  - Classical.choice
+  main_results:
+  - declaration: PrefixCounts.Values.bridge
+    file: Solution/PQ/Theorem.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Quot.sound
+    - Classical.choice
+    comparator_config: comparator.json
+  - declaration: PrefixCounts.finite_separation
+    file: Solution/PQ/Main.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Quot.sound
+    - Classical.choice
+    comparator_config: comparator.json
+fidelity:
+  divergences: A multiset is represented by a list allowing repeated sites. Recovery means equality of prefix counts. The adaptive policies use interior cuts and respect the depth cap on each legal input. The fixed competitors are ordered splitting trees.
